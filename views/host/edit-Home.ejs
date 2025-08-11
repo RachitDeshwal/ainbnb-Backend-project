@@ -1,0 +1,33 @@
+<%-include('../partials/head')%>
+</head>
+<body>
+  <%-include('../partials/nav')%>
+  
+</header>
+<main class="container mx-auto mt-8 p-8 bg-white rounded-lg shadow-md  ">
+
+  <form action="<%=editing ? '/host/edit-home' : '/host/add-home' %>"  method="POST" class="border-white  w-3/4 mx-96  ">
+    <h1 class="text-red-900 text-3xl mx-48 mb-7  ">
+      <%=editing ? "Edit":"Register"%> your home on airbnb</h1>
+      <input type="text" name="housename"   placeholder="Enter your housename" value="<%=editing ? home.housename:''%>"class="w-1/2 mx-16 px-4 border rounded-lg h-10"/>
+      <br>
+      <input type="text" name="pernightcharge" placeholder="Enter price per night" value="<%=editing ? home.pernightcharge:''%>" class="w-1/2 mx-16 px-4 mt-2 border rounded-lg h-10"/>
+      <br>
+      <input type="text" name="location" placeholder="Enter your house location" value="<%=editing ? home.location:''%>"class="w-1/2 mx-16 px-4 mt-2 border rounded-lg h-10"/>
+      <br>
+      <input type="text" name="photourl" placeholder="Enter your house photo url" value="<%=editing ? home.photourl:''%>" class="w-1/2 mx-16 px-4 mt-2 border rounded-lg h-10"/>
+      <input type="hidden" name="id" value="<%=editing ?home.id :' '%>">
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+  <br>
+  <input type="submit" value="<%=editing ?"Home Update":"Add Home"%>" class=" text-white h-10 w-28 mx-72 bg-red-500 border rounded-md"/>
+  </form>
+</main>
+</body>
+</html>
